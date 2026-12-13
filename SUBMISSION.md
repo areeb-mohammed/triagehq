@@ -20,13 +20,13 @@ One strict TypeScript application serves a React dashboard through Express. SQLi
 - **Repository** — https://github.com/areeb-mohammed/triagehq
 - **Demo platform** — Netlify
 - **Demo URL** — https://ornate-valkyrie-cc6959.netlify.app
-- **Video presentation** — [Narrated fixture walkthrough](submission/IssueSteward.mp4)
+- **Video presentation** — [Full narrated demo](submission/IssueSteward.mp4) and [chapter guide](submission/WALKTHROUGH.md)
 - **Slide presentation** — [Pitch PDF](submission/IssueSteward.pdf)
 - **Cover image** — [Dashboard cover](submission/cover.png)
 
 ## Additional information
 
-The public demo simulates GitHub changes on nine fixture issues across two repositories. Start with repo-a#284 and expand Possible duplicates to see repo-b#99. Review a label, edit a reply, reject a suggestion, then undo the label and check the audit trail. The video uses recorded React test states and synthetic narration. Live GitHub writes, Groq and local BoxLite execution are optional in the self-hosted app and disabled in the public demo.
+The public demo simulates GitHub changes on nine fixture issues across two repositories. Start with repo-a#284 and expand Possible duplicates to see repo-b#99. Review a label, edit a reply, reject a suggestion, then undo the label and check the audit trail. The video uses recorded React test states and synthetic narration. It also shows the GitHub, Groq and BoxLite integration tests with simulated responses. Live GitHub writes, Groq and local BoxLite execution are optional in the self-hosted app and disabled in the public demo.
 
 ## Deck outline
 

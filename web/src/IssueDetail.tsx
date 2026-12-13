@@ -28,6 +28,9 @@ export function IssueDetail({
   decide,
   select,
   repro,
+  generate,
+  busy,
+  notice,
 }: {
   i: Item;
   all: P[];
@@ -35,6 +38,9 @@ export function IssueDetail({
   decide: Decide;
   select: (id: string) => void;
   repro: boolean;
+  generate?: (id: string) => Promise<boolean>;
+  busy: boolean;
+  notice?: string;
 }) {
   const list = all
     .filter((p) => p.issue === i.id)
@@ -150,6 +156,21 @@ export function IssueDetail({
               </div>
             </div>
             {p.kind !== "label" && <p>{p.value}</p>}
+            {p.kind === "reply" &&
+              p.state === "proposed" &&
+              (p.source || generate) && (
+                <div className="line" style={{ marginTop: 12 }}>
+                  <small>
+                    {p.source ? "Groq draft · awaiting review" : "Template"}
+                  </small>
+                  {!p.source && generate && (
+                    <button disabled={busy} onClick={() => generate(p.id)}>
+                      Draft with Groq
+                    </button>
+                  )}
+                </div>
+              )}
+            {p.kind === "reply" && notice && <p role="status">{notice}</p>}
           </article>
         );
       })}

@@ -15,10 +15,16 @@ export type Session = {
 export function fresh(): Session {
   return { items: fixtures(), events: [] };
 }
+export type Polish = (
+  base: string,
+  title: string,
+  required: string[],
+) => Promise<string>;
 export async function demo(
   session: Session,
   path: string,
   body: { op?: string; id?: string; value?: string; q?: string } = {},
+  polish?: Polish,
 ) {
   const { events, items } = session;
   const records = new Map(events.map((x) => [x.inputs.id, x.inputs]));
@@ -39,7 +45,31 @@ export async function demo(
     },
   };
   const a = new Actions(store, github());
-  if (!events.length || path === "load") await triage(a);
+  if (!events.length || path === "load") await triage(a, async (base) => base);
+  let notice: string | undefined;
+  if (path === "draft") {
+    const p = records.get(body.id || "");
+    const issue = items.find((i) => i.id === p?.issue);
+    if (
+      !p ||
+      !issue ||
+      p.kind !== "reply" ||
+      p.state !== "proposed" ||
+      p.source ||
+      !polish
+    )
+      throw Error();
+    // Only pristine server-created templates may be sent to the model.
+    const required = [
+      ...inspect(issue, items).missing,
+      ...(p.value.match(/repo-[ab]#\d+/g) || []),
+    ];
+    const value = await polish(p.value, issue.title, required);
+    if (value !== p.value) store.save({ ...p, source: "Groq", value }, "agent");
+    else
+      notice =
+        "No new AI draft available. The original template is still ready for review.";
+  }
   if (path === "decision") {
     if (!body.id || !body.op || records.get(body.id)?.kind === "repro")
       throw Error();
@@ -57,5 +87,7 @@ export async function demo(
     repos: ["repo-a", "repo-b"],
     tone,
     repro: false,
+    groq: !!polish,
+    notice,
   };
 }

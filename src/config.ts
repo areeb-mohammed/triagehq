@@ -1,5 +1,3 @@
-import dotenv from "dotenv";
-dotenv.config({ quiet: true });
 export const env = process.env;
 export const mode = env.GITHUB_TOKEN ? "live" : "fixture";
 export const repos =

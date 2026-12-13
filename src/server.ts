@@ -1,3 +1,4 @@
+import "./local-env.js";
 import express from "express";
 import { mkdirSync } from "node:fs";
 import { createHash, timingSafeEqual } from "node:crypto";

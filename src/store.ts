@@ -7,6 +7,7 @@ export type Proposal = {
   issue: string;
   kind: "label" | "reply" | "nudge" | "repro";
   value: string;
+  source?: "Groq";
   state:
     | "proposed"
     | "edited"

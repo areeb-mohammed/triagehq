@@ -41,7 +41,8 @@ The optional [BoxLite Node SDK](https://github.com/boxlite-ai/boxlite) requires 
 [Open the fixture demo](https://ornate-valkyrie-cc6959.netlify.app) or see [submission materials](SUBMISSION.md). Use Node 22.19 for Netlify tooling.
 
 - **Standalone demo** — `npm run build:demo` generates .tmp/public. The current preview runs the same queue rules in the browser, with per-browser local storage and a static /health.json. It has no external write capabilities. Browser storage can be cleared or modified, so this demo must never handle real GitHub actions.
-- **Connected Netlify site** — import this repository using netlify.toml or deploy with `npx netlify deploy --prod --build` after linking. The Netlify Function serves /health and /api/* and keeps a separate fixture event history in Netlify Blobs for each visitor. Conditional writes reject concurrent updates. A seven-day session cookie identifies the visitor. Do not enter sensitive data. Keep credentials unset on the demo.
+- **Connected Netlify site** — import this repository using netlify.toml or deploy with `npx netlify deploy --prod --build` after linking. The Netlify Function serves /health and /api/* and keeps a separate fixture event history in Netlify Blobs for each visitor. Conditional writes reject concurrent updates. A seven-day session cookie identifies the visitor. Do not enter sensitive data. Leave GITHUB_TOKEN unset. To offer AI drafting, set GROQ_API_KEY privately in Netlify for the Functions runtime and redeploy. Never put a secret in a VITE_ variable, a client bundle or netlify.toml.
+- **Draft with Groq** — the connected site shows this button for untouched template replies when the key is configured. Only the original fixture title and template go to Groq. The server shares successful rewrites for the same prompt across visitors for an hour. A failed or incomplete response leaves the template in place and allows another attempt after a minute. Each changed draft is logged and needs approval. No model calls happen on page load.
 - **Local or private server** — use the Express app for SQLite, real GitHub access, optional Groq and approved local BoxLite runs.
 
 ## Alternative Render setup
@@ -78,7 +79,7 @@ One strict TypeScript application serves a React dashboard through Express. SQLi
 
 ## Additional information
 
-The public demo simulates GitHub changes on nine fixture issues across two repositories. Start with repo-a#284 and expand Possible duplicates to see repo-b#99. Review a label, edit a reply, reject a suggestion, then undo the label and check the audit trail. The video uses recorded React test states and synthetic narration. It also shows the GitHub, Groq and BoxLite integration tests with simulated responses. Live GitHub writes, Groq and local BoxLite execution are optional in the self-hosted app and disabled in the public demo.
+The public demo simulates GitHub changes on nine fixture issues across two repositories. Start with repo-a#284 and expand Possible duplicates to see repo-b#99. Review a label, edit a reply, reject a suggestion, then undo the label and check the audit trail. The video uses recorded React test states and synthetic narration. It also shows the GitHub, Groq and BoxLite integration tests with simulated responses. The public demo never writes to GitHub or runs snippets. A connected Netlify deployment can optionally use Groq for fixture replies. The standalone build uses templates.
 
 ## Deck outline
 

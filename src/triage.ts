@@ -22,7 +22,7 @@ export function inspect(i: Issue, all: Issue[]) {
     starter: goodFirst(text),
   };
 }
-export async function triage(a: Actions) {
+export async function triage(a: Actions, generate: typeof draft = draft) {
   const all = a.store.issues();
   for (const row of all.filter((x) => !x.pr)) {
     const i = inspect(row, all),
@@ -56,7 +56,10 @@ export async function triage(a: Actions) {
       a.propose(
         i.id,
         "reply",
-        await draft(base, i.title, [...i.missing, ...(match ? [match] : [])]),
+        await generate(base, i.title, [
+          ...i.missing,
+          ...(match ? [match] : []),
+        ]),
         "reply",
       );
     }

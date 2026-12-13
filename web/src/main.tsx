@@ -241,6 +241,11 @@ function App() {
                     review={open}
                     select={select}
                     repro={data.repro}
+                    generate={
+                      data.groq ? (id) => request("draft", { id }) : undefined
+                    }
+                    busy={busy}
+                    notice={data.notice}
                   />
                 )}
               </div>

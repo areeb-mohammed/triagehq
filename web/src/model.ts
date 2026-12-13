@@ -14,6 +14,8 @@ export type Data = {
   last?: string;
   mode: string;
   repro: boolean;
+  groq?: boolean;
+  notice?: string;
   tone: string;
   repos: string[];
 };

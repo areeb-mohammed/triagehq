@@ -13,7 +13,7 @@ No secrets are needed. To customize, copy .env.example to .env locally. Keep it 
 | PORT | Defaults to 3000 |
 | STALE_DAYS | Inactivity threshold, default 30 |
 | GROQ_API_KEY | Optional. Sends issue titles and template replies to Groq when loading data. Leave blank for local-only drafting. Use only with repositories whose data you can share. |
-| GROQ_MODEL | Defaults to llama-3.1-8b-instant. Use a free-tier account. Failed requests revert to templates after at most 4.5 seconds per issue. |
+| GROQ_MODEL | Defaults to openai/gpt-oss-20b. Use a free-tier account. Failed requests revert to templates after at most 4.5 seconds per issue. |
 | GITHUB_TOKEN | Missing means fixture mode. Live mode requires repository metadata and issue read/write access. |
 | REPOS | Comma-separated owner/repo list required in live mode |
 | ADMIN_PASSWORD | Required for live mode. HTTP Basic username admin. Use HTTPS outside loopback. |

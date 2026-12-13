@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: triagehq
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: BOXLITE_DISABLED
+        value: "1"

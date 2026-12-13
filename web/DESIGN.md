@@ -1,0 +1,2 @@
+# IssueSteward
+Use near-black ink on warm off-white, white work surfaces and amber for selection and attention. Inter for reading and JetBrains Mono for references and diffs. Maintain thin separators and restrained corner radii. Reserve glass for the review drawer. Animate only queue feedback, drawer entry and undo. Disable motion under prefers-reduced-motion.

@@ -1,0 +1,23 @@
+[
+  {
+    "number": 99,
+    "title": "CSV export crashes on large files",
+    "body": "Export freezes the page. I lose my filters when I download a big CSV.",
+    "days": 10,
+    "author": "keiko"
+  },
+  {
+    "number": 98,
+    "title": "Support custom date formats",
+    "body": "Feature request: allow ISO dates in tables.",
+    "days": 38,
+    "author": "alex"
+  },
+  {
+    "number": 97,
+    "title": "Fix tooltip in Header.tsx",
+    "body": "Small copy fix in Header.tsx for the help button.",
+    "days": 0,
+    "author": "eli"
+  }
+]

@@ -1,0 +1,10 @@
+node_modules/
+.env*
+!.env.example
+dist/
+data/
+*.log
+.tmp/
+.netlify/
+output/
+.tmp-*/

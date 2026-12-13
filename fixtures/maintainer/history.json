@@ -1,0 +1,32 @@
+[
+  [
+    "repo-a",
+    260,
+    "Export freezes on CSV download",
+    "bug",
+    261,
+    "Add pagination to CSV export",
+    "Thanks for the report!",
+    "Include a regression test for export changes."
+  ],
+  [
+    "repo-b",
+    82,
+    "Keyboard shortcuts for search",
+    "feature",
+    84,
+    "Support search hotkeys",
+    "Thanks for the suggestion!",
+    "Keep shortcuts optional."
+  ],
+  [
+    "repo-a",
+    242,
+    "README installation typo",
+    "docs",
+    243,
+    "Correct installation instructions",
+    "Thanks for spotting this!",
+    "Keep documentation fixes focused."
+  ]
+]

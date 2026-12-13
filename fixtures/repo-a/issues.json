@@ -1,0 +1,44 @@
+[
+  {
+    "number": 284,
+    "title": "Export crashes on large CSV files",
+    "body": "Export just dies when I try to download a big CSV. The page freezes and I lose my filters.",
+    "days": 1,
+    "author": "maya-chen"
+  },
+  {
+    "number": 283,
+    "title": "Add keyboard shortcuts to search",
+    "body": "Feature request: support Ctrl+K to focus the search bar.",
+    "days": 3,
+    "author": "niko"
+  },
+  {
+    "number": 282,
+    "title": "Fix typo in README.md",
+    "body": "Small typo: change 'instalation' to 'installation' in README.md.",
+    "days": 4,
+    "author": "ria"
+  },
+  {
+    "number": 281,
+    "title": "Sidebar disappears after refresh",
+    "body": "It vanished again. Chrome on Windows.",
+    "days": 45,
+    "author": "devon"
+  },
+  {
+    "number": 280,
+    "title": "Export crashes on large CSV files again",
+    "body": "CSV export freezes the page and I lose my filters.",
+    "days": 2,
+    "author": "james"
+  },
+  {
+    "number": 279,
+    "title": "Parser returns wrong total",
+    "body": "Version: 2.0\nOS: Ubuntu 22.04\nSteps: run this example\nError: expected 0.3\n```js\nconsole.log(0.1 + 0.2)\n```",
+    "days": 6,
+    "author": "sam"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "name": "triagehq",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite build && tsx src/server.ts",
+    "build": "vite build && tsc && tsc -p web && tsc -p netlify",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "build:demo": "vite build --config standalone.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5",
+    "@fontsource/jetbrains-mono": "^5",
+    "@netlify/blobs": "^11.1.13",
+    "@octokit/rest": "^22",
+    "better-sqlite3": "^12",
+    "dotenv": "^17",
+    "express": "^5",
+    "lucide-react": "^0.545.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/better-sqlite3": "^7",
+    "@types/express": "^5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "jsdom": "^26.1.0",
+    "netlify-cli": "^27.29.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4",
+    "typescript": "^5",
+    "vite": "^7",
+    "vitest": "^3"
+  },
+  "optionalDependencies": {
+    "@boxlite-ai/boxlite": "^0.16.4"
+  }
+}
